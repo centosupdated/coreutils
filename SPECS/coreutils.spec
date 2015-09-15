@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.22
-Release: 11%{?dist}
+Release: 12%{?dist}.2
 License: GPLv3+
 Group:   System Environment/Base
 Url:     http://www.gnu.org/software/coreutils/
@@ -14,6 +14,13 @@ Source106:  coreutils-colorls.csh
 
 # From upstream
 Patch1: coreutils-8.22-cp-selinux.patch
+#Use new version of getdisk function in df (better results)
+Patch2: coreutils-8.22-df-getdisk.patch
+#Use new version of find_mount_list function
+Patch3: coreutils-8.22-df-filtermountlistupdate.patch
+#fix dd sparse test false test failure on xfs and btrfs
+Patch4: coreutils-8.22-xfs-tests.patch
+
 
 # Our patches
 #general patch to workaround koji build system issues
@@ -28,6 +35,8 @@ Patch103: coreutils-8.2-uname-processortype.patch
 Patch104: coreutils-df-direct.patch
 #add note about mkdir --mode behaviour into info documentation(#610559)
 Patch107: coreutils-8.4-mkdir-modenote.patch
+#fix gnulib tests on ppc64le
+Patch108: coreutils-8.22-ppc64le.patch
 
 # sh-utils
 #add info about TZ envvar to date manpage
@@ -128,6 +137,9 @@ the old GNU fileutils, sh-utils, and textutils packages.
 
 # From upstream
 %patch1 -p1 -b .nullcontext
+%patch2 -p1 -b .getdisk
+%patch3 -p1 -b .filtermnt
+%patch4 -p1 -b .xfsfail
 
 # Our patches
 %patch100 -p1 -b .configure
@@ -136,6 +148,7 @@ the old GNU fileutils, sh-utils, and textutils packages.
 %patch103 -p1 -b .sysinfo
 %patch104 -p1 -b .dfdirect
 %patch107 -p1 -b .mkdirmode
+%patch108 -p1 -b .ppc64le
 
 # sh-utils
 %patch703 -p1 -b .dateman
@@ -374,6 +387,13 @@ fi
 %{_sbindir}/chroot
 
 %changelog
+* Mon Jul 27 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-12.2
+- df: improve filtering of NFS mounts and bind mounts
+  (#1247128)
+
+* Tue Aug 05 2014 Ondrej Vasik <ovasik@redhat.com> - 8.22-12
+- fix test failure on ppc64le (#1112687)
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 8.22-11
 - Mass rebuild 2014-01-24
 
