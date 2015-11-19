@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.22
-Release: 12%{?dist}.2
+Release: 15%{?dist}
 License: GPLv3+
 Group:   System Environment/Base
 Url:     http://www.gnu.org/software/coreutils/
@@ -13,14 +13,24 @@ Source105:  coreutils-colorls.sh
 Source106:  coreutils-colorls.csh
 
 # From upstream
+#Fix segfault in cp (in selinux context code)
 Patch1: coreutils-8.22-cp-selinux.patch
+#Mark veritas filesystem as remote (use polling)
+Patch2: coreutils-8.22-vxfs-noinotify.patch
+#Fix sparse test on xfs and btrfs filesystems
+Patch3: coreutils-8.22-xfs-tests.patch
+#Add dd option for progress reporting
+Patch4: coreutils-8.22-dd-progress.patch
+#Separate -Z and --context options where necessary in --help and manpage
+Patch5: coreutils-8.22-selinux-optionsseparate.patch
+#Handle du bindmount cycles more gracefully
+Patch6: coreutils-8.22-du-bindmountcycles.patch
+#Prevent possible race condition for hardlinks in mv
+Patch7: coreutils-8.22-mv-hardlinksrace.patch
 #Use new version of getdisk function in df (better results)
-Patch2: coreutils-8.22-df-getdisk.patch
+Patch8: coreutils-8.22-df-getdisk.patch
 #Use new version of find_mount_list function
-Patch3: coreutils-8.22-df-filtermountlistupdate.patch
-#fix dd sparse test false test failure on xfs and btrfs
-Patch4: coreutils-8.22-xfs-tests.patch
-
+Patch9: coreutils-8.22-df-filtermountlistupdate.patch
 
 # Our patches
 #general patch to workaround koji build system issues
@@ -37,6 +47,10 @@ Patch104: coreutils-df-direct.patch
 Patch107: coreutils-8.4-mkdir-modenote.patch
 #fix gnulib tests on ppc64le
 Patch108: coreutils-8.22-ppc64le.patch
+#fix groups for session in id
+Patch109: coreutils-8.22-id-groups.patch
+#fix some non-default tests failing in beaker environment(#1247641)
+Patch110: coreutils-8.22-non-defaulttests.patch
 
 # sh-utils
 #add info about TZ envvar to date manpage
@@ -125,8 +139,6 @@ Obsoletes: stat <= 3.3
 Obsoletes: textutils <= 2.0.21
 #coreutils-libs dropped in f17
 Obsoletes: coreutils-libs < 8.13
-#require util-linux >=2.22.1-3 to prevent lack of su/runuser on system
-Requires: util-linux >= 2.22.1-3
 
 %description
 These are the GNU core utilities.  This package is the combination of
@@ -137,9 +149,13 @@ the old GNU fileutils, sh-utils, and textutils packages.
 
 # From upstream
 %patch1 -p1 -b .nullcontext
-%patch2 -p1 -b .getdisk
-%patch3 -p1 -b .filtermnt
-%patch4 -p1 -b .xfsfail
+%patch2 -p1 -b .vxfs
+%patch3 -p1 -b .xfs
+%patch4 -p1 -b .progress
+%patch6 -p1 -b .bindmount
+%patch7 -p1 -b .race
+%patch8 -p1 -b .getdisk
+%patch9 -p1 -b .findmnt
 
 # Our patches
 %patch100 -p1 -b .configure
@@ -149,6 +165,8 @@ the old GNU fileutils, sh-utils, and textutils packages.
 %patch104 -p1 -b .dfdirect
 %patch107 -p1 -b .mkdirmode
 %patch108 -p1 -b .ppc64le
+%patch109 -p1 -b .groups
+%patch110 -p1 -b .nondefault
 
 # sh-utils
 %patch703 -p1 -b .dateman
@@ -165,8 +183,9 @@ the old GNU fileutils, sh-utils, and textutils packages.
 #SELinux
 %patch950 -p1 -b .selinux
 %patch951 -p1 -b .selinuxman
+%patch5 -p1 -b .separate
 
-chmod a+x tests/misc/sort-mb-tests.sh tests/df/direct.sh tests/cp/no-ctx.sh || :
+chmod a+x tests/misc/sort-mb-tests.sh tests/df/direct.sh tests/cp/no-ctx.sh tests/dd/stats.sh || :
 
 #fix typos/mistakes in localized documentation(#439410, #440056)
 find ./po/ -name "*.p*" | xargs \
@@ -387,9 +406,29 @@ fi
 %{_sbindir}/chroot
 
 %changelog
-* Mon Jul 27 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-12.2
+* Sat Sep 12 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-15
+- fix one more occurance of non-full path in colorls.sh (#1222223)
+
+* Mon Aug 17 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-14
+- fix several failing non-default(root,expensive) tests (#1247641)
+
+* Mon Jul 06 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-13
+- call utilities in colorls.* scripts with full path (#1222223)
+- tail: disable inotify in --follow for vxfs (#1109083)
+- remove circular dependency for util-linux (not relevant for RHEL 7 - #1155963)
+- sort: do not look at more than specified keys for mb locales (#1148347)
+- i18n patch: fix buffer overruns and compiler warnings (#1148347)
+- xfs: fix dd sparse false test failure on btrfs and xfs (#1223041)
+- dd: new status=progress level to print stats periodically (#1147701)
+- id/groups - print correct group for session (#1115430)
+- cp,install,mknod,mkfifo,mkdir: separate -Z and --context options
+  in --help and manpage (#1084471)
+- ls: clarify --scontext/--context/--lcontext options behaviour
+  in info documentation, mention deprecation (#1099508)
+- du: handle bindmount cycles more gracefully (#1238191)
+- mv: prevent possible race condition for hardlinks (#1166570)
 - df: improve filtering of NFS mounts and bind mounts
-  (#1247128)
+  (#1197463, #1100026, #1129661)
 
 * Tue Aug 05 2014 Ondrej Vasik <ovasik@redhat.com> - 8.22-12
 - fix test failure on ppc64le (#1112687)
