@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.22
-Release: 15%{?dist}
+Release: 15%{?dist}.1
 License: GPLv3+
 Group:   System Environment/Base
 Url:     http://www.gnu.org/software/coreutils/
@@ -31,6 +31,8 @@ Patch7: coreutils-8.22-mv-hardlinksrace.patch
 Patch8: coreutils-8.22-df-getdisk.patch
 #Use new version of find_mount_list function
 Patch9: coreutils-8.22-df-filtermountlistupdate.patch
+#Prevent potential corruption of sparse files in cp
+Patch10: coreutils-8.22-cp-sparsecorrupt.patch
 
 # Our patches
 #general patch to workaround koji build system issues
@@ -156,6 +158,7 @@ the old GNU fileutils, sh-utils, and textutils packages.
 %patch7 -p1 -b .race
 %patch8 -p1 -b .getdisk
 %patch9 -p1 -b .findmnt
+%patch10 -p1 -b .sparse
 
 # Our patches
 %patch100 -p1 -b .configure
@@ -406,6 +409,9 @@ fi
 %{_sbindir}/chroot
 
 %changelog
+* Wed Nov 25 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-15.1
+- cp: prevent potential sparse file corruption (#1285365)
+
 * Sat Sep 12 2015 Ondrej Vasik <ovasik@redhat.com> - 8.22-15
 - fix one more occurance of non-full path in colorls.sh (#1222223)
 
