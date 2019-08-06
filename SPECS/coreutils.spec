@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.22
-Release: 23%{?dist}
+Release: 24%{?dist}
 License: GPLv3+
 Group:   System Environment/Base
 Url:     http://www.gnu.org/software/coreutils/
@@ -51,6 +51,18 @@ Patch17: coreutils-8.22-df-stat.patch
 # mv -n: do not overwrite the destination (#1526265)
 # http://git.savannah.gnu.org/cgit/coreutils.git/commit/?id=v8.29-9-g29baf25aa
 Patch18: coreutils-8.22-mv-n-noreplace.patch
+
+# df: prioritize mounts nearer the device root (#1042840)
+Patch19: coreutils-8.22-df-bind-mount.patch
+
+# df: avoid stat() for dummy file systems with -l (#1668137)
+Patch20: coreutils-8.22-df-dummy-local.patch
+
+# doc: fix typo in date example (#1620624)
+Patch21: coreutils-8.22-date-example-typo.patch
+
+# doc: improve description of the --kibibytes option of ls (#1527391)
+Patch22: coreutils-8.22-doc-ls-kibibytes.patch
 
 # Our patches
 #general patch to workaround koji build system issues
@@ -232,6 +244,12 @@ the old GNU fileutils, sh-utils, and textutils packages.
 # patches added in RHEL-7.6
 %patch18  -p1
 %patch802 -p1
+
+# patches added in RHEL-7.7
+%patch19 -p1
+%patch20 -p1
+%patch21 -p1
+%patch22 -p1
 
 chmod a+x tests/misc/sort-mb-tests.sh tests/df/direct.sh tests/cp/no-ctx.sh tests/dd/stats.sh || :
 
@@ -455,6 +473,13 @@ fi
 %{_sbindir}/chroot
 
 %changelog
+* Fri Mar 15 2019 Kamil Dudka <kdudka@redhat.com> - 8.22-24
+- doc: improve description of the --kibibytes option of ls (#1527391)
+- doc: fix typo in date example (#1620624)
+- stat,tail: sync the list of file systems with coreutils-8.31 (#1659530)
+- df: avoid stat() for dummy file systems with -l (#1668137)
+- df: prioritize mounts nearer the device root (#1042840)
+
 * Fri Jun 15 2018 Kamil Dudka <kdudka@redhat.com> - 8.22-23
 - update description of the -a/--all option in df.1 man page (#1553212)
 - sort -M: fix memory leak when using multibyte locale (#1540059)
