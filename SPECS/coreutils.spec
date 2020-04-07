@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.30
-Release: 6%{?dist}
+Release: 6%{?dist}.1
 License: GPLv3+
 Group:   System Environment/Base
 Url:     https://www.gnu.org/software/coreutils/
@@ -25,6 +25,9 @@ Patch3:   coreutils-8.30-fsync-fallback.patch
 
 # cp --preserve=xattr: preserve NFSv4 ACL extended attributes (#1646985)
 Patch4:   coreutils-8.30-cp-preserve-xattr-NFSv4-ACL.patch
+
+# chcon: do not validate security context if SELinux is disabled (#1777831)
+Patch5:   coreutils-8.30-chcon-invalid-context.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -261,6 +264,9 @@ fi
 %license COPYING
 
 %changelog
+* Wed Jan 29 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-6.el8_1.1
+- chcon: do not validate security context if SELinux is disabled (#1777831)
+
 * Fri Jan 11 2019 Kamil Dudka <kdudka@redhat.com> - 8.30-6
 - cp --preserve=xattr: preserve NFSv4 ACL extended attributes (#1646985)
 
