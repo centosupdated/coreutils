@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.30
-Release: 6%{?dist}.1
+Release: 7%{?dist}.1
 License: GPLv3+
 Group:   System Environment/Base
 Url:     https://www.gnu.org/software/coreutils/
@@ -264,7 +264,10 @@ fi
 %license COPYING
 
 %changelog
-* Wed Jan 29 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-6.el8_1.1
+* Thu Apr 09 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-7.el8_2.1
+- rebuild (#1777831)
+
+* Wed Jan 29 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-7
 - chcon: do not validate security context if SELinux is disabled (#1777831)
 
 * Fri Jan 11 2019 Kamil Dudka <kdudka@redhat.com> - 8.30-6
