@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.30
-Release: 6%{?dist}
+Release: 8%{?dist}
 License: GPLv3+
 Group:   System Environment/Base
 Url:     https://www.gnu.org/software/coreutils/
@@ -26,14 +26,21 @@ Patch3:   coreutils-8.30-fsync-fallback.patch
 # cp --preserve=xattr: preserve NFSv4 ACL extended attributes (#1646985)
 Patch4:   coreutils-8.30-cp-preserve-xattr-NFSv4-ACL.patch
 
+# chcon: do not validate security context if SELinux is disabled (#1777831)
+Patch5:   coreutils-8.30-chcon-invalid-context.patch
+
+# md5sum,b2sum,sha*sum: --help: add note about binary/text mode
+Patch6:   coreutils-8.31-sums-man-pages.patch
+
+# df --local: recognize afs, auristorfs, and smb3 as remote fs (#1798030)
+Patch7:   coreutils-8.30-df-local-fs.patch
+
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
 
 # require_selinux_(): use selinuxenabled(8) if available
 Patch105: coreutils-8.26-selinuxenable.patch
 
-#add note about no difference between binary/text mode on Linux - md5sum manpage
-Patch101: coreutils-6.10-manpages.patch
 # downstream changes to default DIR_COLORS
 Patch102: coreutils-8.25-DIR_COLORS.patch
 #do display processor type for uname -p/-i based on uname(2) syscall
@@ -261,6 +268,13 @@ fi
 %license COPYING
 
 %changelog
+* Tue Apr 14 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-8
+- df --local: recognize afs, auristorfs, and smb3 as remote fs (#1798030)
+- fix formatting of sha512sum(1) man page (#1688744)
+
+* Wed Jan 29 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-7
+- chcon: do not validate security context if SELinux is disabled (#1777831)
+
 * Fri Jan 11 2019 Kamil Dudka <kdudka@redhat.com> - 8.30-6
 - cp --preserve=xattr: preserve NFSv4 ACL extended attributes (#1646985)
 
