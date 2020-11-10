@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.22
-Release: 24%{?dist}
+Release: 24%{?dist}.2
 License: GPLv3+
 Group:   System Environment/Base
 Url:     http://www.gnu.org/software/coreutils/
@@ -63,6 +63,12 @@ Patch21: coreutils-8.22-date-example-typo.patch
 
 # doc: improve description of the --kibibytes option of ls (#1527391)
 Patch22: coreutils-8.22-doc-ls-kibibytes.patch
+
+# sync: support syncing specified arguments (#1850682)
+Patch23: coreutils-8.22-sync-args.patch
+
+# tests: improve test for a working setfacl
+Patch24: coreutils-8.22-tests-setfacl.patch
 
 # Our patches
 #general patch to workaround koji build system issues
@@ -251,7 +257,13 @@ the old GNU fileutils, sh-utils, and textutils packages.
 %patch21 -p1
 %patch22 -p1
 
-chmod a+x tests/misc/sort-mb-tests.sh tests/df/direct.sh tests/cp/no-ctx.sh tests/dd/stats.sh || :
+# patches added in RHEL-7.9.z
+%patch23 -p1
+%patch24 -p1
+
+(echo ">>> Fixing permissions on tests") 2>/dev/null
+find tests -name '*.sh' -perm 0644 -print -exec chmod 0755 '{}' '+'
+(echo "<<< done") 2>/dev/null
 
 #fix typos/mistakes in localized documentation(#439410, #440056)
 find ./po/ -name "*.p*" | xargs \
@@ -473,6 +485,12 @@ fi
 %{_sbindir}/chroot
 
 %changelog
+* Tue Jul 21 2020 Kamil Dudka <kdudka@redhat.com> - 8.22-24.el7_9.2
+- sync: fix open fallback bug (#1850682)
+
+* Mon Jun 29 2020 Kamil Dudka <kdudka@redhat.com> - 8.22-24.el7_9.1
+- sync: support syncing specified arguments (#1850682)
+
 * Fri Mar 15 2019 Kamil Dudka <kdudka@redhat.com> - 8.22-24
 - doc: improve description of the --kibibytes option of ls (#1527391)
 - doc: fix typo in date example (#1620624)
