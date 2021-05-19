@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.30
-Release: 8%{?dist}
+Release: 9%{?dist}
 License: GPLv3+
 Group:   System Environment/Base
 Url:     https://www.gnu.org/software/coreutils/
@@ -34,6 +34,15 @@ Patch6:   coreutils-8.31-sums-man-pages.patch
 
 # df --local: recognize afs, auristorfs, and smb3 as remote fs (#1798030)
 Patch7:   coreutils-8.30-df-local-fs.patch
+
+# use statx instead of stat when available (#1760300)
+Patch8:   coreutils-8.30-statx.patch
+
+# rm: do not skip files upon failure to remove an empty dir (#1905481)
+Patch9:   coreutils-8.32-rm-stray-skip.patch
+
+# split: fix --number=K/N to output correct part of file (#1921246)
+Patch10:  coreutils-8.32-split-number.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -268,6 +277,11 @@ fi
 %license COPYING
 
 %changelog
+* Fri Mar 26 2021 Kamil Dudka <kdudka@redhat.com> - 8.30-9
+- split: fix --number=K/N to output correct part of file (#1921246)
+- rm: do not skip files upon failure to remove an empty dir (#1905481)
+- use statx instead of stat when available (#1760300)
+
 * Tue Apr 14 2020 Kamil Dudka <kdudka@redhat.com> - 8.30-8
 - df --local: recognize afs, auristorfs, and smb3 as remote fs (#1798030)
 - fix formatting of sha512sum(1) man page (#1688744)
