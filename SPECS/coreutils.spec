@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.30
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv3+
 Group:   System Environment/Base
 Url:     https://www.gnu.org/software/coreutils/
@@ -43,6 +43,9 @@ Patch9:   coreutils-8.32-rm-stray-skip.patch
 
 # split: fix --number=K/N to output correct part of file (#1921246)
 Patch10:  coreutils-8.32-split-number.patch
+
+# mountlist: recognize fuse.portal as dummy file system (#1952714)
+Patch11:  coreutils-8.32-fuse-portal.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -277,6 +280,9 @@ fi
 %license COPYING
 
 %changelog
+* Tue Jun 08 2021 Kamil Dudka <kdudka@redhat.com> - 8.30-10
+- mountlist: recognize fuse.portal as dummy file system (#1952714)
+
 * Fri Mar 26 2021 Kamil Dudka <kdudka@redhat.com> - 8.30-9
 - split: fix --number=K/N to output correct part of file (#1921246)
 - rm: do not skip files upon failure to remove an empty dir (#1905481)
