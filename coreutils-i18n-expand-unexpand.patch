@@ -1,4 +1,4 @@
-From e87ab5b991b08092a7e07af82b3ec822a8604151 Mon Sep 17 00:00:00 2001
+From bde345889debed9041dec0710b1edc78821ced21 Mon Sep 17 00:00:00 2001
 From: Ondrej Oprala <ooprala@redhat.com>
 Date: Wed, 5 Aug 2015 09:15:09 +0200
 Subject: [PATCH] expand,unexpand: add multibyte support
@@ -20,15 +20,15 @@ Co-authored-by: Pádraig Brady <pbrady@redhat.com>
  bootstrap.conf       |   1 +
  configure.ac         |   2 +
  lib/mbfile.c         |   3 +
- lib/mbfile.h         | 255 +++++++++++++++++++++++++++++++++++++++++++++++++++
+ lib/mbfile.h         | 255 +++++++++++++++++++++++++++++++++++++++++++
  m4/mbfile.m4         |  14 +++
- src/expand.c         |  43 +++++----
+ src/expand.c         |  43 +++++---
  src/local.mk         |   4 +-
- src/unexpand.c       |  54 +++++++----
- tests/expand/mb.sh   |  98 ++++++++++++++++++++
+ src/unexpand.c       |  54 ++++++---
+ tests/expand/mb.sh   |  98 +++++++++++++++++
  tests/local.mk       |   2 +
- tests/unexpand/mb.sh |  97 ++++++++++++++++++++
- 10 files changed, 535 insertions(+), 34 deletions(-)
+ tests/unexpand/mb.sh |  97 ++++++++++++++++
+ 11 files changed, 537 insertions(+), 36 deletions(-)
  create mode 100644 lib/mbfile.c
  create mode 100644 lib/mbfile.h
  create mode 100644 m4/mbfile.m4
@@ -36,10 +36,10 @@ Co-authored-by: Pádraig Brady <pbrady@redhat.com>
  create mode 100755 tests/unexpand/mb.sh
 
 diff --git a/bootstrap.conf b/bootstrap.conf
-index 8a0ff31..a1c78b2 100644
+index aef9ec7..9486e9d 100644
 --- a/bootstrap.conf
 +++ b/bootstrap.conf
-@@ -152,6 +152,7 @@ gnulib_modules="
+@@ -156,6 +156,7 @@ gnulib_modules="
    maintainer-makefile
    malloc-gnu
    manywarnings
@@ -48,10 +48,10 @@ index 8a0ff31..a1c78b2 100644
    mbrtowc
    mbsalign
 diff --git a/configure.ac b/configure.ac
-index 1e74b36..24c9725 100644
+index 6960b48..8ff85f8 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -427,6 +427,8 @@ fi
+@@ -457,6 +457,8 @@ fi
  # I'm leaving it here for now.  This whole thing needs to be modernized...
  gl_WINSIZE_IN_PTEM
  
@@ -351,7 +351,7 @@ index 0000000..8589902
 +  :
 +])
 diff --git a/src/expand.c b/src/expand.c
-index 9fa2e10..380e020 100644
+index 4e32bfc..28809b0 100644
 --- a/src/expand.c
 +++ b/src/expand.c
 @@ -37,6 +37,9 @@
@@ -363,8 +363,8 @@ index 9fa2e10..380e020 100644
 +
  #include "system.h"
  #include "die.h"
- #include "xstrndup.h"
-@@ -100,19 +103,19 @@ expand (void)
+ 
+@@ -97,19 +100,19 @@ expand (void)
  {
    /* Input stream.  */
    FILE *fp = next_file (NULL);
@@ -388,7 +388,7 @@ index 9fa2e10..380e020 100644
        /* The following variables have valid values only when CONVERT
           is true:  */
  
-@@ -122,17 +125,23 @@ expand (void)
+@@ -119,17 +122,23 @@ expand (void)
        /* Index in TAB_LIST of next tab stop to examine.  */
        size_t tab_index = 0;
  
@@ -416,7 +416,7 @@ index 9fa2e10..380e020 100644
                  {
                    /* Column the next input tab stop is on.  */
                    uintmax_t next_tab_column;
-@@ -151,32 +160,34 @@ expand (void)
+@@ -148,32 +157,34 @@ expand (void)
                      if (putchar (' ') < 0)
                        die (EXIT_FAILURE, errno, _("write error"));
  
@@ -460,22 +460,22 @@ index 9fa2e10..380e020 100644
  }
  
 diff --git a/src/local.mk b/src/local.mk
-index 72db9c704..ef3bfa469 100644
+index 0c8b65d..011421a 100644
 --- a/src/local.mk
 +++ b/src/local.mk
-@@ -415,8 +415,8 @@ src_basenc_CPPFLAGS = -DBASE_TYPE=42 $(AM_CPPFLAGS)
- 
- src_ginstall_CPPFLAGS = -DENABLE_MATCHPATHCON=1 $(AM_CPPFLAGS)
+@@ -429,8 +429,8 @@ src_base32_CPPFLAGS = -DBASE_TYPE=32 $(AM_CPPFLAGS)
+ src_basenc_SOURCES = src/basenc.c
+ src_basenc_CPPFLAGS = -DBASE_TYPE=42 $(AM_CPPFLAGS)
  
 -src_expand_SOURCES = src/expand.c src/expand-common.c
 -src_unexpand_SOURCES = src/unexpand.c src/expand-common.c
 +src_expand_SOURCES = src/expand.c src/expand-common.c lib/mbfile.c
 +src_unexpand_SOURCES = src/unexpand.c src/expand-common.c lib/mbfile.c
  
- # Ensure we don't link against libcoreutils.a as that lib is
- # not compiled with -fPIC which causes issues on 64 bit at least
+ src_wc_SOURCES = src/wc.c
+ if USE_AVX2_WC_LINECOUNT
 diff --git a/src/unexpand.c b/src/unexpand.c
-index 7801274..569a7ee 100644
+index cec392d..02f18f9 100644
 --- a/src/unexpand.c
 +++ b/src/unexpand.c
 @@ -38,6 +38,9 @@
@@ -487,8 +487,8 @@ index 7801274..569a7ee 100644
 +
  #include "system.h"
  #include "die.h"
- #include "xstrndup.h"
-@@ -107,11 +110,12 @@ unexpand (void)
+ 
+@@ -106,11 +109,12 @@ unexpand (void)
  {
    /* Input stream.  */
    FILE *fp = next_file (NULL);
@@ -502,7 +502,7 @@ index 7801274..569a7ee 100644
  
    if (!fp)
      return;
-@@ -119,12 +123,14 @@ unexpand (void)
+@@ -118,12 +122,14 @@ unexpand (void)
    /* The worst case is a non-blank character, then one blank, then a
       tab stop, then MAX_COLUMN_WIDTH - 1 blanks, then a non-blank; so
       allocate MAX_COLUMN_WIDTH bytes to store the blanks.  */
@@ -519,7 +519,7 @@ index 7801274..569a7ee 100644
  
        /* If true, perform translations.  */
        bool convert = true;
-@@ -158,12 +164,19 @@ unexpand (void)
+@@ -157,12 +163,19 @@ unexpand (void)
  
        do
          {
@@ -542,7 +542,7 @@ index 7801274..569a7ee 100644
  
                if (blank)
                  {
-@@ -180,16 +193,16 @@ unexpand (void)
+@@ -179,16 +192,16 @@ unexpand (void)
                        if (next_tab_column < column)
                          die (EXIT_FAILURE, 0, _("input line is too long"));
  
@@ -562,7 +562,7 @@ index 7801274..569a7ee 100644
  
                            if (! (prev_blank && column == next_tab_column))
                              {
-@@ -197,13 +210,14 @@ unexpand (void)
+@@ -196,13 +209,14 @@ unexpand (void)
                                   will be replaced by tabs.  */
                                if (column == next_tab_column)
                                  one_blank_before_tab_stop = true;
@@ -579,7 +579,7 @@ index 7801274..569a7ee 100644
                          }
  
                        /* Discard pending blanks, unless it was a single
-@@ -211,7 +225,7 @@ unexpand (void)
+@@ -210,7 +224,7 @@ unexpand (void)
                        pending = one_blank_before_tab_stop;
                      }
                  }
@@ -588,7 +588,7 @@ index 7801274..569a7ee 100644
                  {
                    /* Go back one column, and force recalculation of the
                       next tab stop.  */
-@@ -221,7 +235,7 @@ unexpand (void)
+@@ -220,7 +234,7 @@ unexpand (void)
                  }
                else
                  {
@@ -597,7 +597,7 @@ index 7801274..569a7ee 100644
                    if (!column)
                      die (EXIT_FAILURE, 0, _("input line is too long"));
                  }
-@@ -229,8 +243,11 @@ unexpand (void)
+@@ -228,8 +242,11 @@ unexpand (void)
                if (pending)
                  {
                    if (pending > 1 && one_blank_before_tab_stop)
@@ -611,7 +611,7 @@ index 7801274..569a7ee 100644
                      die (EXIT_FAILURE, errno, _("write error"));
                    pending = 0;
                    one_blank_before_tab_stop = false;
-@@ -240,16 +257,17 @@ unexpand (void)
+@@ -239,16 +256,17 @@ unexpand (void)
                convert &= convert_entire_line || blank;
              }
  
@@ -737,10 +737,10 @@ index 0000000..7971e18
 +
 +exit $fail
 diff --git a/tests/local.mk b/tests/local.mk
-index 192f776..8053397 100644
+index b98694b..a76c808 100644
 --- a/tests/local.mk
 +++ b/tests/local.mk
-@@ -544,6 +544,7 @@ all_tests =					\
+@@ -575,6 +575,7 @@ all_tests =					\
    tests/du/threshold.sh				\
    tests/du/trailing-slash.sh			\
    tests/du/two-args.sh				\
@@ -748,7 +748,7 @@ index 192f776..8053397 100644
    tests/id/gnu-zero-uids.sh			\
    tests/id/no-context.sh			\
    tests/id/context.sh				\
-@@ -684,6 +685,7 @@ all_tests =					\
+@@ -726,6 +727,7 @@ all_tests =					\
    tests/touch/read-only.sh			\
    tests/touch/relative.sh			\
    tests/touch/trailing-slash.sh			\
@@ -860,5 +860,5 @@ index 0000000..60d4c1a
 +unexpand -a < in > out || fail=1
 +compare exp out > /dev/null 2>&1 || fail=1
 -- 
-2.7.4
+2.31.1
 

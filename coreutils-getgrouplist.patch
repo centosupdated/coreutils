@@ -29,7 +29,7 @@ index 76474c2..0a9d221 100644
  #include "xalloc-oversized.h"
  
  /* Work around an incompatibility of OS X 10.11: getgrouplist
-@@ -121,9 +122,17 @@ mgetgroups (char const *username, gid_t gid, gid_t **groups)
+@@ -119,9 +120,17 @@ mgetgroups (char const *username, gid_t gid, gid_t **groups)
    /* else no username, so fall through and use getgroups. */
  #endif
  
@@ -50,7 +50,7 @@ index 76474c2..0a9d221 100644
  
    /* If we failed to count groups because there is no supplemental
       group support, then return an array containing just GID.
-@@ -145,10 +154,25 @@ mgetgroups (char const *username, gid_t gid, gid_t **groups)
+@@ -143,10 +152,25 @@ mgetgroups (char const *username, gid_t gid, gid_t **groups)
    if (g == NULL)
      return -1;
  
@@ -84,7 +84,7 @@ diff --git a/m4/jm-macros.m4 b/m4/jm-macros.m4
 index 62777c7..5180243 100644
 --- a/m4/jm-macros.m4
 +++ b/m4/jm-macros.m4
-@@ -82,6 +82,7 @@ AC_DEFUN([coreutils_MACROS],
+@@ -68,6 +68,7 @@ AC_DEFUN([coreutils_MACROS],
      fchown
      fchmod
      ftruncate

@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
-Version: 8.32
-Release: 32%{?dist}
+Version: 9.0
+Release: 1%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -16,57 +16,6 @@ Source106:  coreutils-colorls.csh
 
 # do not make coreutils-single depend on /usr/bin/coreutils
 %global __requires_exclude ^%{_bindir}/coreutils$
-
-# ls: restore 8.31 behavior on removed directories
-Patch1:   coreutils-8.32-ls-removed-dir.patch
-
-# du: simplify leaf optimization for XFS (#1823247)
-Patch2:   coreutils-8.32-leaf-opt-xfs.patch
-
-# cp: default to --reflink=auto (#1861108)
-Patch3:   coreutils-8.32-cp-reflink-auto.patch
-
-# eliminate unportable gnulib tests
-Patch4:   coreutils-8.32-gnulib-perror-test.patch
-
-# df,stat,tail: recognize more file system types
-Patch5:   coreutils-8.32-new-fs-types.patch
-
-# rm: do not skip files upon failure to remove an empty dir (#1905481)
-Patch6:   coreutils-8.32-rm-stray-skip.patch
-
-# expr: fix invalid read with unmatched \(...\) (#1919775)
-Patch7:   coreutils-8.32-expr-unmatched-par.patch
-
-# split: fix --number=K/N to output correct part of file (#1921246)
-Patch8:   coreutils-8.32-split-number.patch
-
-# ls: fix crash printing SELinux context for unstatable files (#1921249)
-Patch9:   coreutils-8.32-ls-scontext-crash.patch
-
-# stat: add support for the exfat file system (#1921427)
-Patch10:  coreutils-8.32-stat-exfat.patch
-
-# cp: use copy_file_range if available
-Patch11:  coreutils-8.32-cp-file-range.patch
-
-# hostname,ln: fix memory leaks detected by Coverity
-Patch12:  coreutils-8.32-mem-leaks.patch
-
-# utimens: fix confusing arg type in internal func
-Patch13:  coreutils-8.32-coverity-utimens.patch
-
-# fix false positives in the upstrem test-suite (#1960792)
-Patch14:  coreutils-8.32-tests-false-positives.patch
-
-# mountlist: recognize fuse.portal as dummy file system (#1913358)
-Patch15:  coreutils-8.32-fuse-portal.patch
-
-# tail: fix stack out-of-bounds write with --follow
-Patch16:  coreutils-8.32-tail-use-poll.patch
-
-# df: fix duplicated remote entries due to bind mounts (#1979814)
-Patch17:  coreutils-8.32-df-duplicated-entries.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -328,6 +277,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Sun Sep 26 2021 Kamil Dudka <kdudka@redhat.com> - 9.0-1
+- new upstream release 9.0
+
 * Tue Sep 14 2021 Sahana Prasad <sahana@redhat.com>
 - Rebuilt with OpenSSL 3.0.0
 

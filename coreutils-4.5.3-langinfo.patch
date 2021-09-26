@@ -2,7 +2,7 @@ diff --git a/src/date.c b/src/date.c
 index ddb011e..619a72b 100644
 --- a/src/date.c
 +++ b/src/date.c
-@@ -490,14 +490,7 @@ main (int argc, char **argv)
+@@ -494,14 +494,7 @@ main (int argc, char **argv)
        format = DATE_FMT_LANGINFO ();
        if (! *format)
          {
