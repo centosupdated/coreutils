@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.0
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -16,6 +16,9 @@ Source106:  coreutils-colorls.csh
 
 # do not make coreutils-single depend on /usr/bin/coreutils
 %global __requires_exclude ^%{_bindir}/coreutils$
+
+# chmod: fix exit status when ignoring symlinks
+Patch1:   coreutils-9.0-chmod-symlink.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -263,6 +266,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Oct 04 2021 Kamil Dudka <kdudka@redhat.com> - 9.0-2
+- chmod: fix exit status when ignoring symlinks
+
 * Sun Sep 26 2021 Kamil Dudka <kdudka@redhat.com> - 9.0-1
 - new upstream release 9.0
 
