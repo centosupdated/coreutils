@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.0
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -19,6 +19,9 @@ Source106:  coreutils-colorls.csh
 
 # chmod: fix exit status when ignoring symlinks
 Patch1:   coreutils-9.0-chmod-symlink.patch
+
+# ls, stat: avoid triggering automounts (#2044981)
+Patch2:   coreutils-9.0-autofs-no-mount.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -266,6 +269,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Mar 21 2022 Kamil Dudka <kdudka@redhat.com> - 9.0-5
+- ls, stat: avoid triggering automounts (#2044981)
+
 * Tue Mar 01 2022 Kamil Dudka <kdudka@redhat.com> - 9.0-4
 - make `df --direct` work again (#2058686)
 
