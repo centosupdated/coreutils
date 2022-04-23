@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.1
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -16,6 +16,9 @@ Source106:  coreutils-colorls.csh
 
 # do not make coreutils-single depend on /usr/bin/coreutils
 %global __requires_exclude ^%{_bindir}/coreutils$
+
+# Make simple backups in correct dir; broken in 9.1
+Patch1: gnulib-simple-backup-fix.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -262,6 +265,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Sat Apr 23 2022 Pádraig Brady <P@draigBrady.com> - 9.1-2
+- make simple backups in correct dir; broken in 9.1
+
 * Tue Apr 19 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-1
 - new upstream release 9.1
 
