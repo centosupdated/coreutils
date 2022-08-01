@@ -14,8 +14,8 @@ index b465771..ad42b09 100644
 +++ b/DIR_COLORS
 @@ -1,3 +1,7 @@
 +# This file goes in the /etc directory, and must be world readable.
-+# You can copy this file to .dir_colors in your $HOME directory to override
-+# the system defaults.
++# You can override the system defaults by making a copy of this file
++# as ~/.dir_colors
 +
  # Configuration file for dircolors, a utility to help you set the
  # LS_COLORS environment variable used by GNU ls with the --color option.
@@ -47,8 +47,8 @@ index eab6258..1627b63 100644
 +# Configuration file for the color ls utility - modified for lighter backgrounds
 +
 +# This file goes in the /etc directory, and must be world readable.
-+# You can copy this file to .dir_colors in your $HOME directory to override
-+# the system defaults.
++# You can override the system defaults by making a copy of this file
++# as ~/.dir_colors
 +
  # Configuration file for dircolors, a utility to help you set the
  # LS_COLORS environment variable used by GNU ls with the --color option.
