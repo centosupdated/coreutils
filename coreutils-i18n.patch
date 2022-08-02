@@ -4283,7 +4283,7 @@ index 7d6100f..04cd646 100644
 -                  column++;
 +                  /* mb_width() returns 0 for control characters */
 +                  const int width = mb_width (c);
-+                  column += MIN(1, width);
++                  column += MAX(1, width);
                    if (!column)
                      die (EXIT_FAILURE, 0, _("input line is too long"));
                  }
