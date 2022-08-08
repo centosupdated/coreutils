@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.1
-Release: 4%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -265,6 +265,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Aug 08 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-5
+- improve handling of control characters in unexpand (#2112870)
+
 * Mon Aug 01 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-4
 - prevent unexpand from failing on control characters (#2112870)
 
