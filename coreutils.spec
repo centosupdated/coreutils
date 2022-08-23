@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.1
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -28,28 +28,28 @@ Patch105: coreutils-8.26-selinuxenable.patch
 
 # downstream changes to default DIR_COLORS
 Patch102: coreutils-8.32-DIR_COLORS.patch
-# to be removed (#548834)
-Patch103: coreutils-8.2-uname-processortype.patch
-#df --direct
+
+# df --direct
 Patch104: coreutils-df-direct.patch
-#add note about mkdir --mode behaviour into info documentation(#610559)
+
+# add note about mkdir --mode behaviour into info documentation(#610559)
 Patch107: coreutils-8.4-mkdir-modenote.patch
 
-# sh-utils
-#add info about TZ envvar to date manpage
+# add info about TZ envvar to date manpage
 Patch703: sh-utils-2.0.11-dateman.patch
 
 # (sb) lin18nux/lsb compliance - multibyte functionality patch
 Patch800: coreutils-i18n.patch
 
-#getgrouplist() patch from Ulrich Drepper.
+# getgrouplist() patch from Ulrich Drepper.
 Patch908: coreutils-getgrouplist.patch
 
-#SELINUX Patch - implements Redhat changes
-#(upstream did some SELinux implementation unlike with RedHat patch)
+# SELINUX Patch - implements Redhat changes
+# (upstream did some SELinux implementation unlike with RedHat patch)
 Patch950: coreutils-selinux.patch
 
 Conflicts: filesystem < 3
+
 # To avoid clobbering installs
 Conflicts: coreutils-single
 
@@ -265,6 +265,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Tue Aug 23 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-7
+- remove non-upstream patch for uname -i/-p (#548834)
+
 * Mon Aug 08 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-6
 - improve wording of a comment in /etc/DIR_COLORS (#2112593)
 
