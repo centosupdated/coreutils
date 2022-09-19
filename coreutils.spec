@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.1
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -31,9 +31,6 @@ Patch102: coreutils-8.32-DIR_COLORS.patch
 
 # df --direct
 Patch104: coreutils-df-direct.patch
-
-# add note about mkdir --mode behaviour into info documentation(#610559)
-Patch107: coreutils-8.4-mkdir-modenote.patch
 
 # add info about TZ envvar to date manpage
 Patch703: sh-utils-2.0.11-dateman.patch
@@ -265,6 +262,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Sep 19 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-8
+- remove obsolete extension of mkdir(1) info documentation
+
 * Tue Aug 23 2022 Kamil Dudka <kdudka@redhat.com> - 9.1-7
 - remove non-upstream patch for uname -i/-p (#548834)
 
