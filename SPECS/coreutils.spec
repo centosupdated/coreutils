@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.32
-Release: 31%{?dist}
+Release: 32%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -63,6 +63,9 @@ Patch16:  coreutils-8.32-tail-use-poll.patch
 
 # df: fix duplicated remote entries due to bind mounts (#1979814)
 Patch17:  coreutils-8.32-df-duplicated-entries.patch
+
+# ls, stat: avoid triggering automounts (#2044981)
+Patch18:  coreutils-9.0-autofs-no-mount.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -320,6 +323,10 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Tue Mar 01 2022 Kamil Dudka <kdudka@redhat.com> - 8.32-32
+- ls, stat: avoid triggering automounts (#2044981)
+- make `df --direct` work again (#2058686)
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com>
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
