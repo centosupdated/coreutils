@@ -27,16 +27,13 @@ Patch2: coreutils-nfsv4-acls.patch
 Patch100: coreutils-8.26-test-lock.patch
 
 # require_selinux_(): use selinuxenabled(8) if available
-Patch105: coreutils-8.26-selinuxenable.patch
+Patch101: coreutils-8.26-selinuxenable.patch
 
 # downstream changes to default DIR_COLORS
 Patch102: coreutils-8.32-DIR_COLORS.patch
 
 # df --direct
 Patch104: coreutils-df-direct.patch
-
-# add info about TZ envvar to date manpage
-Patch703: sh-utils-2.0.11-dateman.patch
 
 # (sb) lin18nux/lsb compliance - multibyte functionality patch
 Patch800: coreutils-i18n.patch
@@ -265,6 +262,7 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
 %changelog
 * Mon Jan 02 2023 Kamil Dudka <kdudka@redhat.com> - 9.1-10
+- drop obsolete downstream-only extension of date(1) man page
 - undocument downstream SELinux options deprecated since 2009
 
 * Mon Jan 02 2023 Kamil Dudka <kdudka@redhat.com> - 9.1-9
