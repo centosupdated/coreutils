@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.1
-Release: 9%{?dist}
+Release: 10%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -44,8 +44,7 @@ Patch800: coreutils-i18n.patch
 # getgrouplist() patch from Ulrich Drepper.
 Patch908: coreutils-getgrouplist.patch
 
-# SELINUX Patch - implements Redhat changes
-# (upstream did some SELinux implementation unlike with RedHat patch)
+# downstream SELinux options deprecated since 2009
 Patch950: coreutils-selinux.patch
 
 Conflicts: filesystem < 3
@@ -265,6 +264,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Jan 02 2023 Kamil Dudka <kdudka@redhat.com> - 9.1-10
+- undocument downstream SELinux options deprecated since 2009
+
 * Mon Jan 02 2023 Kamil Dudka <kdudka@redhat.com> - 9.1-9
 - basic support for checking NFSv4 ACLs (#2137866)
 
