@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.30
-Release: 14%{?dist}
+Release: 15%{?dist}
 License: GPLv3+
 Group:   System Environment/Base
 Url:     https://www.gnu.org/software/coreutils/
@@ -59,11 +59,14 @@ Patch17:  coreutils-8.32-df-duplicated-entries.patch
 # ls, stat: avoid triggering automounts (#2044981)
 Patch18:  coreutils-9.0-autofs-no-mount.patch
 
+# basic support for checking NFSv4 ACLs (#2158747)
+Patch19:  coreutils-nfsv4-acls.patch
+
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
 
 # require_selinux_(): use selinuxenabled(8) if available
-Patch105: coreutils-8.26-selinuxenable.patch
+Patch101: coreutils-8.26-selinuxenable.patch
 
 # downstream changes to default DIR_COLORS
 Patch102: coreutils-8.25-DIR_COLORS.patch
@@ -290,6 +293,9 @@ fi
 %license COPYING
 
 %changelog
+* Mon Jan 02 2023 Kamil Dudka <kdudka@redhat.com> - 8.30-15
+- basic support for checking NFSv4 ACLs (#2158747)
+
 * Mon Aug 01 2022 Kamil Dudka <kdudka@redhat.com> - 8.30-14
 - prevent unexpand from failing on control characters (#2112870)
 
