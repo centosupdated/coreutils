@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.2
-Release: 1%{?dist}
+Release: 2%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -31,9 +31,6 @@ Patch104: coreutils-df-direct.patch
 
 # (sb) lin18nux/lsb compliance - multibyte functionality patch
 Patch800: coreutils-i18n.patch
-
-# getgrouplist() patch from Ulrich Drepper.
-Patch908: coreutils-getgrouplist.patch
 
 # downstream SELinux options deprecated since 2009
 Patch950: coreutils-selinux.patch
@@ -255,6 +252,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Wed Mar 22 2023 Kamil Dudka <kdudka@redhat.com> - 9.2-2
+- coreutils-getgrouplist.patch: drop a patch no longer needed
+
 * Wed Mar 22 2023 Kamil Dudka <kdudka@redhat.com> - 9.2-1
 - new upstream release 9.2
 
