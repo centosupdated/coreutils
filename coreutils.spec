@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
-Version: 9.1
-Release: 11%{?dist}
+Version: 9.2
+Release: 1%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -16,12 +16,6 @@ Source106:  coreutils-colorls.csh
 
 # do not make coreutils-single depend on /usr/bin/coreutils
 %global __requires_exclude ^%{_bindir}/coreutils$
-
-# Make simple backups in correct dir; broken in 9.1
-Patch1: gnulib-simple-backup-fix.patch
-
-# basic support for checking NFSv4 ACLs (#2137866)
-Patch2: coreutils-nfsv4-acls.patch
 
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
@@ -261,6 +255,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Wed Mar 22 2023 Kamil Dudka <kdudka@redhat.com> - 9.2-1
+- new upstream release 9.2
+
 * Thu Jan 19 2023 Fedora Release Engineering <releng@fedoraproject.org>
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_38_Mass_Rebuild
 
