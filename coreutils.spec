@@ -17,6 +17,9 @@ Source106:  coreutils-colorls.csh
 # cksum: fix reporting of failed checks (#2180056)
 Patch1: coreutils-9.2-cksum-check.patch
 
+# copy: fix --reflink=auto to fallback in more cases (#2180056)
+Patch2: coreutils-9.2-cp-reflink.patch
+
 # do not make coreutils-single depend on /usr/bin/coreutils
 %global __requires_exclude ^%{_bindir}/coreutils$
 
@@ -256,6 +259,7 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
 %changelog
 * Fri Mar 24 2023 Kamil Dudka <kdudka@redhat.com> - 9.2-3
+- copy: fix --reflink=auto to fallback in more cases (#2180056)
 - cksum: fix reporting of failed checks (#2180056)
 
 * Wed Mar 22 2023 Kamil Dudka <kdudka@redhat.com> - 9.2-2
