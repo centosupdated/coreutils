@@ -14,6 +14,9 @@ Source51:   coreutils-provides.inc
 Source105:  coreutils-colorls.sh
 Source106:  coreutils-colorls.csh
 
+# revert a gnulib patch that broke the build
+Patch1:   coreutils-9.3-gnulib-strtol.patch
+
 # do not make coreutils-single depend on /usr/bin/coreutils
 %global __requires_exclude ^%{_bindir}/coreutils$
 
