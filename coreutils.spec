@@ -256,6 +256,7 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 
 %changelog
 * Tue Apr 18 2023 Kamil Dudka <kdudka@redhat.com> - 9.3-1
+- remove obsolete Provides for absolute paths
 - new upstream release 9.3
 
 * Tue Apr 11 2023 Lukáš Zaoral <lzaoral@redhat.com> - 9.2-4
