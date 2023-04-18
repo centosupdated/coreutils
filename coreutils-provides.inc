@@ -1,1 +1,0 @@
-Provides: bundled(gnulib)
