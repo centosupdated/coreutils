@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 8.32
-Release: 32%{?dist}
+Release: 34%{?dist}
 License: GPLv3+
 Url:     https://www.gnu.org/software/coreutils/
 Source0: https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.xz
@@ -67,11 +67,14 @@ Patch17:  coreutils-8.32-df-duplicated-entries.patch
 # ls, stat: avoid triggering automounts (#2044981)
 Patch18:  coreutils-9.0-autofs-no-mount.patch
 
+# basic support for checking NFSv4 ACLs (#2137866)
+Patch19:  coreutils-nfsv4-acls.patch
+
 # disable the test-lock gnulib test prone to deadlock
 Patch100: coreutils-8.26-test-lock.patch
 
 # require_selinux_(): use selinuxenabled(8) if available
-Patch105: coreutils-8.26-selinuxenable.patch
+Patch101: coreutils-8.26-selinuxenable.patch
 
 # downstream changes to default DIR_COLORS
 Patch102: coreutils-8.32-DIR_COLORS.patch
@@ -93,8 +96,6 @@ Patch800: coreutils-i18n.patch
 Patch801: coreutils-i18n-expand-unexpand.patch
 # i18n patch for cut - old version - used
 Patch804: coreutils-i18n-cut-old.patch
-# The unexpand patch above is not correct. Sent to the patch authors
-Patch803: coreutils-i18n-fix-unexpand.patch
 #(un)expand - allow multiple files on input - broken by patch 801
 Patch805: coreutils-i18n-fix2-expand-unexpand.patch
 #(un)expand - test BOM headers
@@ -323,6 +324,12 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Jan 02 2023 Kamil Dudka <kdudka@redhat.com> - 8.32-34
+- basic support for checking NFSv4 ACLs (#2137866)
+
+* Mon Aug 01 2022 Kamil Dudka <kdudka@redhat.com> - 8.32-33
+- prevent unexpand from failing on control characters (#2112870)
+
 * Tue Mar 01 2022 Kamil Dudka <kdudka@redhat.com> - 8.32-32
 - ls, stat: avoid triggering automounts (#2044981)
 - make `df --direct` work again (#2058686)
