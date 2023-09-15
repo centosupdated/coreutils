@@ -1,6 +1,6 @@
-From d70ddb3eb845c494280e7365e2b889242e7e1bb9 Mon Sep 17 00:00:00 2001
+From 88ba186955add2b230c017749d5622f7a0d62177 Mon Sep 17 00:00:00 2001
 From: rpm-build <rpm-build>
-Date: Mon, 4 Oct 2021 08:45:53 +0200
+Date: Wed, 30 Aug 2023 17:19:58 +0200
 Subject: [PATCH] coreutils-selinux.patch
 
 ---
@@ -9,19 +9,19 @@ Subject: [PATCH] coreutils-selinux.patch
  2 files changed, 29 insertions(+), 2 deletions(-)
 
 diff --git a/src/cp.c b/src/cp.c
-index c97a675..89fb8ec 100644
+index 04a5cbe..7a364e5 100644
 --- a/src/cp.c
 +++ b/src/cp.c
-@@ -952,7 +952,7 @@ main (int argc, char **argv)
+@@ -989,7 +989,7 @@ main (int argc, char **argv)
    selinux_enabled = (0 < is_selinux_enabled ());
    cp_option_init (&x);
  
 -  while ((c = getopt_long (argc, argv, "abdfHilLnprst:uvxPRS:TZ",
 +  while ((c = getopt_long (argc, argv, "abcdfHilLnprst:uvxPRS:TZ",
-                            long_opts, NULL))
+                            long_opts, nullptr))
           != -1)
      {
-@@ -1000,6 +1000,23 @@ main (int argc, char **argv)
+@@ -1041,6 +1041,23 @@ main (int argc, char **argv)
            copy_contents = true;
            break;
  
@@ -46,19 +46,19 @@ index c97a675..89fb8ec 100644
            x.preserve_links = true;
            x.dereference = DEREF_NEVER;
 diff --git a/src/install.c b/src/install.c
-index c9456fe..2b1bee9 100644
+index 31a48f1..ce9fa2d 100644
 --- a/src/install.c
 +++ b/src/install.c
-@@ -794,7 +794,7 @@ main (int argc, char **argv)
+@@ -807,7 +807,7 @@ main (int argc, char **argv)
    dir_arg = false;
    umask (0);
  
 -  while ((optc = getopt_long (argc, argv, "bcCsDdg:m:o:pt:TvS:Z", long_options,
 +  while ((optc = getopt_long (argc, argv, "bcCsDdg:m:o:pPt:TvS:Z", long_options,
-                               NULL)) != -1)
+                               nullptr))
+          != -1)
      {
-       switch (optc)
-@@ -855,6 +855,9 @@ main (int argc, char **argv)
+@@ -872,6 +872,9 @@ main (int argc, char **argv)
            no_target_directory = true;
            break;
  
@@ -68,7 +68,7 @@ index c9456fe..2b1bee9 100644
          case PRESERVE_CONTEXT_OPTION:
            if (! selinux_enabled)
              {
-@@ -862,6 +865,13 @@ main (int argc, char **argv)
+@@ -879,6 +882,13 @@ main (int argc, char **argv)
                               "this kernel is not SELinux-enabled"));
                break;
              }
@@ -83,5 +83,5 @@ index c9456fe..2b1bee9 100644
            use_default_selinux_context = false;
            break;
 -- 
-2.31.1
+2.41.0
 

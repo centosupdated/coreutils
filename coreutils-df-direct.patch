@@ -53,16 +53,16 @@ index 48025b9..c8efa5b 100644
  
  static struct option const long_options[] =
  {
-   {"all", no_argument, NULL, 'a'},
-   {"block-size", required_argument, NULL, 'B'},
-+  {"direct", no_argument, NULL, DIRECT_OPTION},
-   {"inodes", no_argument, NULL, 'i'},
-   {"human-readable", no_argument, NULL, 'h'},
-   {"si", no_argument, NULL, 'H'},
+   {"all", no_argument, nullptr, 'a'},
+   {"block-size", required_argument, nullptr, 'B'},
++  {"direct", no_argument, nullptr, DIRECT_OPTION},
+   {"inodes", no_argument, nullptr, 'i'},
+   {"human-readable", no_argument, nullptr, 'h'},
+   {"si", no_argument, nullptr, 'H'},
 @@ -583,7 +588,10 @@ get_header (void)
    for (col = 0; col < ncolumns; col++)
      {
-       char *cell = NULL;
+       char *cell = nullptr;
 -      char const *header = _(columns[col]->caption);
 +      char const *header = (columns[col]->field == TARGET_FIELD
 +                            && direct_statfs)?
@@ -79,11 +79,11 @@ index 48025b9..c8efa5b 100644
 +    {
 +      char *resolved = canonicalize_file_name (name);
 +      if (resolved)
-+	{
-+	  get_dev (NULL, resolved, name, NULL, NULL, false, false, NULL, false);
-+	  free (resolved);
-+	  return;
-+	}
++        {
++          get_dev (NULL, resolved, name, NULL, NULL, false, false, NULL, false);
++          free (resolved);
++          return;
++        }
 +    }
 +
    if ((S_ISBLK (statp->st_mode) || S_ISCHR (statp->st_mode))
@@ -114,7 +114,7 @@ index 48025b9..c8efa5b 100644
 +  if (direct_statfs && show_local_fs)
 +    {
 +      error (0, 0, _("options --direct and --local (-l) are mutually "
-+		     "exclusive"));
++                     "exclusive"));
 +      usage (EXIT_FAILURE);
 +    }
 +
