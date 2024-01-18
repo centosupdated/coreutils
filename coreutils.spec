@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.4
-Release: 2%{?dist}
+Release: 3%{?dist}
 # some used parts of gnulib are under various variants of LGPL
 License: GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
 Url:     https://www.gnu.org/software/coreutils/
@@ -259,6 +259,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Thu Jan 18 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.4-3
+- fix compilation on i686
+
 * Thu Jan 18 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.4-2
 - fix buffer overflow in split (CVE-2024-0684)
 
