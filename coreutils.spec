@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
-Version: 9.4
-Release: 6%{?dist}
+Version: 9.5
+Release: 1%{?dist}
 # some used parts of gnulib are under various variants of LGPL
 License: GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
 Url:     https://www.gnu.org/software/coreutils/
@@ -26,17 +26,11 @@ Patch101: coreutils-8.26-selinuxenable.patch
 # downstream changes to default DIR_COLORS
 Patch102: coreutils-8.32-DIR_COLORS.patch
 
+# use python3 in tests
+Patch103: coreutils-python3.patch
+
 # df --direct
 Patch104: coreutils-df-direct.patch
-
-# fix crash with --enable-systemd
-Patch105: coreutils-9.4-systemd-coredump.patch
-
-# fix buffer overflow in split (CVE-2024-0684)
-Patch106: coreutils-9.4-CVE-2024-0684.patch
-
-# fix tail on kernels with 64k pagesize
-Patch107: coreutils-9.4-tail-64k-pages.patch
 
 # (sb) lin18nux/lsb compliance - multibyte functionality patch
 Patch800: coreutils-i18n.patch
@@ -70,13 +64,26 @@ BuildRequires: texinfo
 BuildRequires: gnupg2
 
 # test-only dependencies
+BuildRequires: acl
+BuildRequires: gdb
 BuildRequires: perl-interpreter
+BuildRequires: perl(Expect)
 BuildRequires: perl(FileHandle)
+BuildRequires: python3
+%if 0%{?fedora}
+BuildRequires: python3-inotify
+%endif
+BuildRequires: tzdata
+%ifarch %valgrind_arches
+BuildRequires: valgrind
+%endif
+
 %if 23 < 0%{?fedora} || 7 < 0%{?rhel}
 # needed by i18n test-cases
 BuildRequires: glibc-langpack-en
 BuildRequires: glibc-langpack-fr
 BuildRequires: glibc-langpack-ko
+BuildRequires: glibc-langpack-sv
 %endif
 
 Requires: %{name}-common = %{version}-%{release}
@@ -262,6 +269,11 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Tue Apr 02 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.5-1
+- rebase to latest upstream version (rhbz#2272063)
+- sync i18n patch with SUSE (Kudos to Berny Völker!)
+- add some test dependencies to execute additional part of the upstream test-suite
+
 * Mon Jan 29 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.4-6
 - fix tail on kernels with 64k page sizes (RHEL-22866)
 
