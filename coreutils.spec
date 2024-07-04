@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.5
-Release: 2%{?dist}
+Release: 3%{?dist}
 # some used parts of gnulib are under various variants of LGPL
 License: GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
 Url:     https://www.gnu.org/software/coreutils/
@@ -67,15 +67,16 @@ BuildRequires: gnupg2
 BuildRequires: acl
 BuildRequires: gdb
 BuildRequires: perl-interpreter
-BuildRequires: perl(Expect)
 BuildRequires: perl(FileHandle)
 BuildRequires: python3
-%if 0%{?fedora}
-BuildRequires: python3-inotify
-%endif
 BuildRequires: tzdata
 %ifarch %valgrind_arches
 BuildRequires: valgrind
+%endif
+
+%if 0%{?fedora}
+BuildRequires: perl(Expect)
+BuildRequires: python3-inotify
 %endif
 
 %if 23 < 0%{?fedora} || 7 < 0%{?rhel}
@@ -264,6 +265,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Thu Jul 04 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.5-3
+- do not buildrequire perl(Expect) on ELN
+
 * Tue Jun 04 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.5-2
 - enable LTO on ppc64le
 
