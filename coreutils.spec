@@ -1,7 +1,7 @@
 Summary: A set of basic GNU tools commonly used in shell scripts
 Name:    coreutils
 Version: 9.5
-Release: 5%{?dist}
+Release: 6%{?dist}
 # some used parts of gnulib are under various variants of LGPL
 License: GPL-3.0-or-later AND GFDL-1.3-no-invariants-or-later AND LGPL-2.1-or-later AND LGPL-3.0-or-later
 Url:     https://www.gnu.org/software/coreutils/
@@ -273,6 +273,9 @@ rm -f $RPM_BUILD_ROOT%{_infodir}/dir
 %license COPYING
 
 %changelog
+* Mon Jul 15 2024 Lukáš Zaoral <lzaoral@redhat.com> - 9.5-6
+- Rebuilt for the bin-sbin merge
+
 * Mon Jul 15 2024 Sohum Mendon <sohum.mendon@proton.me> - 9.5-5
 - fix incorrect exit status when fold is called with a non-existent file
 
