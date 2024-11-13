@@ -1,6 +1,16 @@
-diff -ur coreutils-9.5.orig/lib/nproc.c coreutils-9.5/lib/nproc.c
---- coreutils-9.5.orig/lib/nproc.c	2024-01-01 14:21:47.000000000 +0100
-+++ coreutils-9.5/lib/nproc.c	2024-11-11 10:48:05.435716502 +0100
+commit 45c2456a56337ebcafe0dd9faa2bd995ccbc3357
+Author: Florian Weimer <fweimer@redhat.com>
+Date:   Mon Nov 11 14:05:53 2024 +0100
+
+    nproc: Use affinity mask even on systems with more than 1024 CPUs.
+    
+    * lib/nproc.c (num_processors_via_affinity_mask): Retry
+    with larger affinity masks if CPU_ALLOC_SIZE is available.
+
+diff --git a/lib/nproc.c b/lib/nproc.c
+index 92a07e8289..48bc3d06fa 100644
+--- a/lib/nproc.c
++++ b/lib/nproc.c
 @@ -20,6 +20,7 @@
  #include <config.h>
  #include "nproc.h"
@@ -9,17 +19,19 @@ diff -ur coreutils-9.5.orig/lib/nproc.c coreutils-9.5/lib/nproc.c
  #include <limits.h>
  #include <stdlib.h>
  #include <unistd.h>
-@@ -124,6 +125,31 @@
+@@ -124,6 +125,33 @@ num_processors_via_affinity_mask (void)
            return count;
        }
    }
 +#elif HAVE_SCHED_GETAFFINITY_LIKE_GLIBC \
-+  && defined CPU_COUNT /* glibc >= 2.3.4 */
++  && defined CPU_ALLOC_SIZE /* glibc >= 2.6 */
 +  {
 +    unsigned int alloc_count = 1024;
 +    while (1)
 +      {
 +        cpu_set_t *set = CPU_ALLOC (alloc_count);
++        if (set == NULL)
++          return 0;
 +        unsigned int size = CPU_ALLOC_SIZE (alloc_count);
 +        if (sched_getaffinity (0, size, set) == 0)
 +          {
@@ -41,4 +53,3 @@ diff -ur coreutils-9.5.orig/lib/nproc.c coreutils-9.5/lib/nproc.c
  #elif HAVE_SCHED_GETAFFINITY_LIKE_GLIBC /* glibc >= 2.3.4 */
    {
      cpu_set_t set;
-Only in coreutils-9.5/lib: nproc.c~
